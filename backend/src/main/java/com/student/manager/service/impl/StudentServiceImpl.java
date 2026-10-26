@@ -12,6 +12,9 @@ import org.springframework.util.StringUtils;
 
 import java.util.List;
 
+/**
+ * 学生服务实现类
+ */
 @Service
 public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> implements StudentService {
 
@@ -19,6 +22,7 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     public IPage<Student> pageList(String keyword, int page, int pageSize) {
         LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
         if (StringUtils.hasText(keyword)) {
+            // 按学号或姓名模糊搜索
             wrapper.like(Student::getStudentNo, keyword)
                    .or().like(Student::getName, keyword);
         }
@@ -42,6 +46,10 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         removeById(id);
     }
 
+    /**
+     * 查询所有学生（不分页，用于导出 Excel）
+     * 和 pageList 的查询条件一致，只是不分页
+     */
     @Override
     public List<Student> listForExport(String keyword) {
         LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
@@ -52,6 +60,10 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
         return list(wrapper);
     }
 
+    /**
+     * 批量导入学生
+     * saveBatch 是 MyBatis-Plus 提供的方法，内部使用批量 INSERT 语句，比循环 save 效率高
+     */
     @Override
     public void importStudents(List<Student> students) {
         saveBatch(students);

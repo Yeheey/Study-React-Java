@@ -13,6 +13,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 角色管理控制器
+ * RESTful 风格：GET 查、POST 增、PUT 改、DELETE 删
+ */
 @Tag(name = "角色管理")
 @RestController
 @RequestMapping("/api/roles")
@@ -58,6 +62,15 @@ public class RoleController {
         return Result.ok();
     }
 
+    /**
+     * 给角色分配菜单权限
+     * POST /api/roles/{id}/menus
+     * 请求体：{ "menuIds": [1, 2, 3, 4] }
+     *
+     * 【内部类 AssignMenuRequest】
+     * 因为请求体结构比较简单，不值得单独创建一个 DTO 文件
+     * 所以用静态内部类定义，和 Controller 放在一起
+     */
     @Operation(summary = "分配菜单权限")
     @PostMapping("/{id}/menus")
     @Log(module = "角色管理", type = "分配菜单")
@@ -67,6 +80,7 @@ public class RoleController {
         return Result.ok();
     }
 
+    /** 分配菜单请求体（内部类，仅用于接收前端传入的 menuIds 列表） */
     @lombok.Data
     public static class AssignMenuRequest {
         private List<Long> menuIds;

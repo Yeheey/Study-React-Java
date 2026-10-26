@@ -1,44 +1,70 @@
+# ============================================================
+# 主配置文件（相当于前端项目中的 .env 文件，定义全局配置）
+# Spring Boot 支持多环境配置：application.yml 是公共配置，
+# application-dev.yml 是开发环境配置，application-prod.yml 是生产环境配置
+# 通过 spring.profiles.active 切换环境
+# ============================================================
+
 server:
-  port: 8080
+  port: 8080  # 服务端口号（前端 vite.config.ts 中 proxy 的目标端口）
 
 spring:
   profiles:
-    active: dev
+    active: dev  # 激活 dev 环境（切换生产环境改为 prod）
   application:
-    name: student-manager
+    name: student-manager  # 应用名称（用于日志、服务发现等）
 
+  # Jackson 配置（控制 Java 对象序列化为 JSON 的格式）
+  # 类似前端 JSON.stringify 的配置项
   jackson:
-    date-format: yyyy-MM-dd HH:mm:ss
-    time-zone: GMT+8
-    default-property-inclusion: non_null
+    date-format: yyyy-MM-dd HH:mm:ss  # 日期格式（默认是时间戳，这里改为可读格式）
+    time-zone: GMT+8                   # 时区（中国标准时间）
+    default-property-inclusion: non_null  # 不输出 null 值的字段（减少响应体积）
 
+  # 文件上传配置
   servlet:
     multipart:
-      max-file-size: 10MB
-      max-request-size: 10MB
+      max-file-size: 10MB       # 单个文件最大 10MB
+      max-request-size: 10MB    # 单次请求最大 10MB
 
+# MyBatis-Plus 配置
 mybatis-plus:
+  # Mapper XML 文件位置（本项目用注解方式写 SQL，所以这个配置暂时用不到）
   mapper-locations: classpath:mapper/*.xml
   global-config:
     db-config:
+      # 主键策略：数据库自增
       id-type: auto
-      logic-delete-field: deleted
-      logic-delete-value: 1
-      logic-not-delete-value: 0
+      # 逻辑删除配置
+      logic-delete-field: deleted         # 逻辑删除字段名
+      logic-delete-value: 1               # 已删除的值
+      logic-not-delete-value: 0           # 未删除的值
   configuration:
+    # 驼峰命名映射：数据库字段 create_time → Java 属性 createTime
+    # 类似前端 API 响应中 snake_case 转 camelCase
     map-underscore-to-camel-case: true
+    # SQL 日志输出（开发时可以看到执行的 SQL 语句，方便调试）
     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
 
+# JWT 配置
 jwt:
+  # 签名密钥（至少 32 字符，用于 HMAC-SHA256 算法）
+  # 生产环境应使用更复杂的密钥，且不要提交到代码仓库
   secret: StudentManagerPlatformSecretKey2024VeryLongSecretKeyForSecurity
+  # 令牌有效期：86400000 毫秒 = 24 小时
   expiration: 86400000
 
+# Knife4j（API 文档工具）配置
+# Knife4j 是 Swagger 的增强版，类似前端的 Storybook，可以在线查看和测试 API
 knife4j:
   enable: true
   setting:
-    language: zh_cn
+    language: zh_cn  # 中文界面
 
+# 日志级别配置
 logging:
   level:
+    # 项目代码输出 DEBUG 级别日志（开发时可以看到更多细节）
     com.student.manager: debug
+    # Spring Security 只输出 INFO 级别（Security 的 DEBUG 日志太多了）
     org.springframework.security: info

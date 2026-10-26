@@ -1,27 +1,43 @@
-spring:
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/student_manager?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
-    username: root
-    password: root
+# ============================================================
+# 开发环境配置（相当于前端项目中的 .env.development）
+# 只在 spring.profiles.active=dev 时生效
+# ============================================================
 
+spring:
+  # 数据源配置（MySQL 数据库连接）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver  # MySQL 8.x 驱动类
+    # 数据库连接 URL
+    # localhost:3306 → 本地 MySQL 服务器，端口 3306
+    # student_manager → 数据库名
+    # useUnicode=true&characterEncoding=utf-8 → 使用 UTF-8 编码
+    # serverTimezone=GMT%2B8 → 服务器时区为东八区（%2B 是 + 的 URL 编码）
+    # useSSL=false → 开发环境不启用 SSL
+    # allowPublicKeyRetrieval=true → 允许公钥检索（MySQL 8 需要）
+    url: jdbc:mysql://localhost:3306/student_manager?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2B8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root     # 数据库用户名
+    password:          # 数据库密码为空
+
+  # Redis 配置（当前项目未启用，但保留配置供参考）
   data:
     redis:
       host: localhost
       port: 6379
-      password:
-      database: 0
-      timeout: 3000ms
-      lettuce:
+      password:           # 密码为空（开发环境不设密码）
+      database: 0         # 使用第 0 号数据库（Redis 默认有 16 个数据库，0-15）
+      timeout: 3000ms     # 连接超时时间
+      lettuce:            # Lettuce 是 Redis 的 Java 客户端库
         pool:
-          max-active: 8
-          max-idle: 8
-          min-idle: 0
+          max-active: 8   # 连接池最大连接数
+          max-idle: 8     # 连接池最大空闲连接数
+          min-idle: 0     # 连接池最小空闲连接数
 
+  # 排除 Redis 自动配置（当前项目不需要 Redis，避免启动报错）
   autoconfigure:
     exclude:
       - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
       - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
 
+# 文件上传目录（开发环境使用相对路径）
 file:
   upload-path: ./uploads/

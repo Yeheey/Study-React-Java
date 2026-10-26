@@ -10,6 +10,9 @@ import com.student.manager.service.SysDictService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+/**
+ * 数据字典服务实现类
+ */
 @Service
 public class SysDictServiceImpl extends ServiceImpl<SysDictMapper, SysDict> implements SysDictService {
 
@@ -17,6 +20,7 @@ public class SysDictServiceImpl extends ServiceImpl<SysDictMapper, SysDict> impl
     public IPage<SysDict> pageList(String keyword, int page, int pageSize) {
         LambdaQueryWrapper<SysDict> wrapper = new LambdaQueryWrapper<>();
         if (StringUtils.hasText(keyword)) {
+            // 按字典名称或类型模糊搜索
             wrapper.like(SysDict::getDictName, keyword)
                    .or().like(SysDict::getDictType, keyword);
         }

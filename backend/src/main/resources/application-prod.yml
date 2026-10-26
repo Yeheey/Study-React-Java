@@ -1,3 +1,10 @@
+# ============================================================
+# 生产环境配置（相当于前端项目中的 .env.production）
+# 使用环境变量 ${VAR:default} 的方式读取配置
+# 冒号后面是默认值，如果环境变量不存在则使用默认值
+# 例如：${DB_HOST:localhost} → 优先读 DB_HOST 环境变量，没有则用 localhost
+# ============================================================
+
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -12,9 +19,11 @@ spring:
       password: ${REDIS_PASSWORD:}
       database: 0
 
+# 生产环境文件上传目录（Docker 容器内使用绝对路径）
 file:
   upload-path: /app/uploads/
 
+# 生产环境日志级别降低为 INFO（减少日志量，提升性能）
 logging:
   level:
     com.student.manager: info

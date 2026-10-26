@@ -15,10 +15,14 @@ import org.springframework.util.StringUtils;
 
 import java.util.List;
 
+/**
+ * 系统角色服务实现类
+ */
 @Service
 @RequiredArgsConstructor
 public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> implements SysRoleService {
 
+    /** 角色-菜单关联表 Mapper */
     private final SysRoleMenuMapper roleMenuMapper;
 
     @Override
@@ -27,6 +31,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         if (StringUtils.hasText(keyword)) {
             wrapper.like(SysRole::getRoleName, keyword);
         }
+        // 按排序号升序
         wrapper.orderByAsc(SysRole::getSort);
         return page(new Page<>(page, pageSize), wrapper);
     }
@@ -42,6 +47,10 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         updateById(role);
     }
 
+    /**
+     * 删除角色
+     * 同时清除该角色在 sys_role_menu 中的菜单权限关联
+     */
     @Override
     @Transactional
     public void deleteRole(Long id) {
@@ -49,6 +58,10 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
         roleMenuMapper.deleteByRoleId(id);
     }
 
+    /**
+     * 给角色分配菜单权限
+     * 和用户分配角色的逻辑一样：先删后增
+     */
     @Override
     @Transactional
     public void assignMenus(Long roleId, List<Long> menuIds) {

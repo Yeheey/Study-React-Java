@@ -11,6 +11,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * 数据字典控制器
+ * 字典数据用于前端下拉框选项的动态加载（如性别、学历、状态等）
+ */
 @Tag(name = "字典管理")
 @RestController
 @RequestMapping("/api/dicts")

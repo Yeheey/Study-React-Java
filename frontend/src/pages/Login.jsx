@@ -1,17 +1,20 @@
 import { Form, Input, Button, Card, message } from 'antd'
 import { UserOutlined, LockOutlined } from '@ant-design/icons'
+import { useNavigate } from 'react-router-dom'
 import { login } from '../api/auth'
 import { useState } from 'react'
 
 export default function Login({ onLogin }) {
   const [loading, setLoading] = useState(false)
+  const navigate = useNavigate()
 
   const onFinish = async (values) => {
     setLoading(true)
     try {
-      const token = await login(values)
+      const data = await login(values)
       message.success('登录成功')
-      onLogin(token)
+      onLogin(data.token)
+      navigate('/', { replace: true })
     } catch {
       // error handled by interceptor
     } finally {

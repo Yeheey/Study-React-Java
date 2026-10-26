@@ -97,11 +97,14 @@ export default function MenuList() {
             <Input />
           </Form.Item>
           <Form.Item name="menuType" label="菜单类型" rules={[{ required: true }]}>
-            <TreeSelect>
-              <TreeSelect.TreeNode value={1} title="目录" />
-              <TreeSelect.TreeNode value={2} title="菜单" />
-              <TreeSelect.TreeNode value={3} title="按钮" />
-            </TreeSelect>
+            <TreeSelect
+              treeData={[
+                { value: 1, title: '目录' },
+                { value: 2, title: '菜单' },
+                { value: 3, title: '按钮' },
+              ]}
+              placeholder="请选择"
+            />
           </Form.Item>
           <Form.Item name="icon" label="图标">
             <Input />

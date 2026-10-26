@@ -12,6 +12,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * 菜单管理控制器
+ *
+ * 注意：菜单列表返回的是树形结构（由 SysMenuServiceImpl.buildMenuTree 组装）
+ * 前端可以直接用 Ant Design 的 Tree 组件渲染
+ */
 @Tag(name = "菜单管理")
 @RestController
 @RequestMapping("/api/menus")

@@ -5,6 +5,25 @@
          https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!--
+        【pom.xml 是什么？】
+        相当于前端项目中的 package.json：
+          - <parent>    → 类似 "extends" 一个基础配置（继承 Spring Boot 的默认配置）
+          - <properties>→ 类似 "engines" + 自定义变量
+          - <dependencies> → 类似 "dependencies"（项目依赖）
+          - <build>     → 类似 "scripts" + 构建配置
+
+        【Maven 是什么？】
+        Java 的包管理器和构建工具，类似 npm/yarn/pnpm
+        - 管理依赖（自动下载 jar 包）
+        - 编译代码（javac）
+        - 运行测试（junit）
+        - 打包部署（jar/war）
+
+        Maven 用 XML 格式管理配置（不像 npm 用 JSON）
+    -->
+
+    <!-- 继承 Spring Boot 的父 POM（统一管理版本号，子项目不需要指定每个依赖的版本） -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -12,58 +31,87 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.student</groupId>
-    <artifactId>student-manager</artifactId>
-    <version>1.0.0</version>
+    <!-- 项目基本信息（类似 package.json 中的 name、version、description） -->
+    <groupId>com.student</groupId>       <!-- 组织/公司域名倒写（类似 npm 的 @scope） -->
+    <artifactId>student-manager</artifactId>  <!-- 项目名（类似 npm 的 package name） -->
+    <version>1.0.0</version>              <!-- 版本号（语义化版本） -->
     <name>student-manager</name>
     <description>学生管理平台后端</description>
 
+    <!-- 版本变量（类似 .env 中的版本号，集中管理方便升级） -->
     <properties>
         <java.version>21</java.version>
         <mybatis-plus.version>3.5.6</mybatis-plus.version>
         <jjwt.version>0.12.5</jjwt.version>
         <knife4j.version>4.4.0</knife4j.version>
         <easyexcel.version>3.3.4</easyexcel.version>
+        <lombok.version>1.18.38</lombok.version>
     </properties>
 
     <dependencies>
+        <!--
+            ==================== Spring Boot 核心 ====================
+            "starter" 是 Spring Boot 的依赖集合包，引入一个 starter 就自动引入一组相关依赖
+            类似前端中的 "preset"（如 @vitejs/plugin-react 自动包含 React 相关配置）
+        -->
+
+        <!-- Web 开发核心：内嵌 Tomcat 服务器 + Spring MVC 框架 -->
+        <!-- 类似前端中的 vite + express，后端一站式搞定 HTTP 服务 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!-- 安全框架：认证（登录）+ 授权（权限控制） -->
+        <!-- 类似前端中的 passport.js + 自定义权限中间件 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
 
+        <!-- 参数校验框架：@NotBlank、@Email 等注解 -->
+        <!-- 类似前端中的 yup / zod 校验库 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- Redis 客户端（内存数据库，用于缓存） -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
 
+        <!-- AOP（面向切面编程）支持：用于实现操作日志等横切关注点 -->
+        <!-- 类似前端中的 axios 拦截器 / Vue 的全局守卫 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
 
+        <!--
+            ==================== 数据库相关 ====================
+        -->
+
+        <!-- MyBatis-Plus：ORM 框架（对象关系映射） -->
+        <!-- 类似前端中的 Prisma / TypeORM，自动把 Java 对象映射到 SQL 语句 -->
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
             <version>${mybatis-plus.version}</version>
         </dependency>
 
+        <!-- MySQL 数据库驱动（运行时才需要，所以 scope=runtime） -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
 
+        <!--
+            ==================== JWT 令牌相关 ====================
+            jjwt 分三个包：api（接口定义）+ impl（实现）+ jackson（JSON 序列化）
+        -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
@@ -82,29 +130,51 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!--
+            ==================== API 文档 ====================
+            Knife4j 是 Swagger 的增强版 UI，可以在线查看和测试 API
+            类似前端中的 Storybook，但专门用于后端 API 文档
+        -->
         <dependency>
             <groupId>com.github.xiaoymin</groupId>
             <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
             <version>${knife4j.version}</version>
         </dependency>
 
+        <!--
+            ==================== Excel 处理 ====================
+            EasyExcel：阿里巴巴开源的 Excel 读写库
+            类似前端中的 SheetJS (xlsx) 库
+        -->
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>easyexcel</artifactId>
             <version>${easyexcel.version}</version>
         </dependency>
 
+        <!-- Redis 连接池（Lettuce 客户端需要） -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-pool2</artifactId>
         </dependency>
 
+        <!--
+            ==================== 开发工具 ====================
+        -->
+
+        <!-- Lombok：编译时自动生成 getter/setter/toString 等样板代码 -->
+        <!-- 类似前端中的 TypeScript 自动类型推断，减少重复代码 -->
+        <!-- optional=true 表示只在编译时使用，不会打包到最终 jar 中 -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
 
+        <!--
+            ==================== 测试依赖 ====================
+            scope=test 表示只在测试时使用，不会打包到生产环境
+        -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -117,12 +187,32 @@
         </dependency>
     </dependencies>
 
+    <!-- 构建配置（类似 vite.config.ts / webpack.config.js） -->
     <build>
         <plugins>
+            <!-- Java 编译器插件：指定 Java 版本和注解处理器 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                    <!-- 配置 Lombok 注解处理器（编译时自动生成代码） -->
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <!-- Spring Boot Maven 插件：支持 mvn spring-boot:run 启动项目 -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
+                    <!-- 打包时排除 Lombok（运行时不需要） -->
                     <excludes>
                         <exclude>
                             <groupId>org.projectlombok</groupId>

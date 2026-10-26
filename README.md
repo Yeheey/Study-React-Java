@@ -47,8 +47,30 @@
 | 角色 | 用户名 | 密码 |
 |------|--------|------|
 | 超级管理员 | admin | admin123 |
-| MySQL root | root | root（需与你的实际密码一致） |
+| MySQL root | root | 无密码 |
 | Redis | 无密码 | - |
+
+---
+
+## 数据库连接信息
+
+使用 Navicat / MySQL Workbench / DBeaver 等工具连接数据库：
+
+| 配置项 | 值 |
+|--------|-----|
+| 主机 | `localhost` |
+| 端口 | `3306` |
+| 用户名 | `root` |
+| 密码 | （空，无密码） |
+| 数据库 | `student_manager` |
+
+### Navicat 连接步骤
+
+1. 打开 Navicat → 点击左上角 **连接** → 选择 **MySQL**
+2. 填写连接信息（参照上表）
+3. 点击 **测试连接** → 确认显示"连接成功"
+4. 点击确定，双击连接打开
+5. 双击 `student_manager` 数据库即可看到所有表和数据
 
 ---
 
@@ -84,15 +106,16 @@ mysql -u root -p < F:\Code\Study-React-Java\backend\sql\init.sql
 
 执行成功后会创建 `student_manager` 数据库及所有表，并插入管理员账号和初始菜单数据。
 
-### 第二步：修改数据库密码（重要）
+### 第二步：确认数据库配置
 
-打开 `backend/src/main/resources/application-dev.yml`，将密码改为你实际的 MySQL root 密码：
+打开 `backend/src/main/resources/application-dev.yml`，确认数据库连接信息与你的 MySQL 一致：
 
 ```yaml
 spring:
   datasource:
+    url: jdbc:mysql://localhost:3306/student_manager?...
     username: root
-    password: 你的实际密码    # ← 改成你的 MySQL 密码
+    password:          # 如果你的 MySQL 有密码，填在这里
 ```
 
 ### 第三步：启动后端
@@ -243,7 +266,7 @@ docker-compose up -d
 ## 常见问题
 
 ### Q: 后端启动报 "Access denied for user 'root'"
-A: 修改 `application-dev.yml` 中的 `spring.datasource.password` 为你实际的 MySQL 密码。
+A: 检查 `application-dev.yml` 中的 `spring.datasource.username` 和 `spring.datasource.password` 是否与你的 MySQL 一致。如果 MySQL 没有设置密码，`password` 留空即可。
 
 ### Q: 前端登录报 "网络错误"
 A: 后端没有启动。先启动后端，再刷新前端页面重新登录。
