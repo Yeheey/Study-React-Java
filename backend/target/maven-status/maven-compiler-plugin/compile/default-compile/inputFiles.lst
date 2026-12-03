@@ -33,6 +33,7 @@ F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\service\impl\
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\entity\SysDict.java
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\controller\LogController.java
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\entity\OperationLog.java
+F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\controller\DashboardController.java
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\service\impl\SysRoleServiceImpl.java
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\dto\LoginResponse.java
 F:\Code\Study-React-Java\backend\src\main\java\com\student\manager\mapper\SysUserMapper.java

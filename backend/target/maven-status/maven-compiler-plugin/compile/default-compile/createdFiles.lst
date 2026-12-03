@@ -56,3 +56,4 @@ com\student\manager\entity\SysDict.class
 com\student\manager\service\impl\SysMenuServiceImpl.class
 com\student\manager\config\RedisConfig.class
 com\student\manager\config\MyBatisPlusConfig$1.class
+com\student\manager\controller\DashboardController.class

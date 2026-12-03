@@ -2568,3 +2568,805 @@ Caused by: com.fasterxml.jackson.core.JsonParseException: Invalid UTF-8 middle b
 2026-10-26 15:54:51.456 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
 2026-10-26 15:54:51.456 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
 2026-10-26 15:54:51.458 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 15:55:55.204 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:55:55.205 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:55:55.206 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:55:55.206 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:55:55.207 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:55:55.207 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:55:55.208 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:55:55.208 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:55:55.209 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:55:55.212 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_role WHERE deleted = 0
+2026-10-26 15:55:55.212 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:55:55.212 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:55:55.212 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==>  Preparing: SELECT id,role_name,role_key,sort,status,remark,create_time,update_time,deleted FROM sys_role WHERE deleted=0 ORDER BY sort ASC LIMIT ?
+2026-10-26 15:55:55.212 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:55:55.214 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - <==      Total: 2
+2026-10-26 15:55:56.460 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:55:56.461 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:55:56.462 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:55:56.462 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:55:56.462 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:55:56.463 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:55:56.463 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:55:56.463 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:55:56.465 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:55:56.469 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 15:55:56.469 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:55:56.470 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:04.645 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:04.645 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:04.646 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:04.646 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:04.646 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:04.646 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:04.647 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:04.647 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:04.649 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:04.652 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 15:56:04.652 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:04.652 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:04.653 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:04.653 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:04.654 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 15:56:05.433 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:05.433 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:05.433 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:05.434 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:05.434 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:05.435 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:05.435 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:05.435 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:05.438 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:05.441 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_user WHERE deleted = 0
+2026-10-26 15:56:05.441 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:05.442 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:05.442 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:05.442 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:05.443 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 15:56:06.050 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:06.050 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:06.052 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:06.053 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:06.053 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:06.054 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:06.054 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:06.054 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:06.056 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:06.059 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 15:56:06.059 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:06.060 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:06.061 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:06.061 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:06.062 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 15:56:08.722 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:08.723 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:08.728 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:08.730 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:08.738 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:08.741 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:08.741 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:08.742 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:08.800 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:08.807 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 15:56:08.807 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:08.809 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:08.809 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:08.809 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:08.810 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 15:56:10.049 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:10.049 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:10.050 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:10.050 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:10.050 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:10.051 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:10.051 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:10.051 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:10.053 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:10.057 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 15:56:10.058 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:10.058 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:10.059 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:10.059 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:10.061 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 15:56:12.423 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:12.424 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:12.426 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:12.426 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:12.426 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:12.428 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:12.429 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:12.429 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:12.431 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:12.434 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_user WHERE deleted = 0
+2026-10-26 15:56:12.434 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 15:56:12.434 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 15:56:12.434 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 15:56:12.435 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 15:56:12.436 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 15:56:13.900 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 15:56:13.900 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 15:56:13.901 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 15:56:13.901 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 15:56:13.901 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 15:56:13.902 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 15:56:13.902 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 15:56:13.903 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 15:56:13.905 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 15:56:13.907 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==>  Preparing: SELECT id,parent_id,menu_name,menu_type,icon,path,perms,sort,visible,create_time,update_time,deleted FROM sys_menu WHERE deleted=0 ORDER BY sort ASC
+2026-10-26 15:56:13.907 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==> Parameters: 
+2026-10-26 15:56:13.908 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - <==      Total: 28
+2026-10-26 20:49:46.376 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:49:46.379 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:49:46.384 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:49:46.385 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:49:46.385 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:49:46.386 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:49:46.387 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:49:46.387 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:49:46.389 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:49:46.401 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 20:49:46.401 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:49:46.402 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:49:47.047 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:49:47.047 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:49:47.048 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:49:47.048 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:49:47.048 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:49:47.049 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:49:47.052 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:49:47.052 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:49:47.054 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:49:47.056 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==>  Preparing: SELECT id,parent_id,menu_name,menu_type,icon,path,perms,sort,visible,create_time,update_time,deleted FROM sys_menu WHERE deleted=0 ORDER BY sort ASC
+2026-10-26 20:49:47.056 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==> Parameters: 
+2026-10-26 20:49:47.058 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - <==      Total: 28
+2026-10-26 20:49:48.565 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:49:48.566 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:49:48.567 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:49:48.568 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:49:48.568 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:49:48.568 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:49:48.569 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:49:48.569 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:49:48.570 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:49:48.573 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_user WHERE deleted = 0
+2026-10-26 20:49:48.573 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:49:48.574 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:49:48.574 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:49:48.574 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:49:48.575 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 20:49:49.149 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:49:49.149 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:49:49.150 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:49:49.150 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:49:49.150 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:49:49.151 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:49:49.151 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:49:49.151 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:49:49.153 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:49:49.155 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 20:49:49.156 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:49:49.157 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:49:49.157 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:49:49.157 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:49:49.158 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 20:51:37.844 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:51:37.844 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:51:37.845 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:51:37.845 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:51:37.846 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:51:37.846 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:51:37.847 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:51:37.847 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:51:37.849 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:51:37.893 [http-nio-8080-exec-7] ERROR com.student.manager.common.GlobalExceptionHandler - 系统异常, URL: /api/dashboard/stats
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/dashboard/stats.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at com.student.manager.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:83)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-10-26 20:53:57.032 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+2026-10-26 20:53:57.057 [main] INFO  com.student.manager.StudentManagerApplication - Starting StudentManagerApplication using Java 21.0.13 with PID 1568 (F:\Code\Study-React-Java\backend\target\classes started by 99314 in F:\Code\Study-React-Java\backend)
+2026-10-26 20:53:57.057 [main] DEBUG com.student.manager.StudentManagerApplication - Running with Spring Boot v3.2.5, Spring v6.1.6
+2026-10-26 20:53:57.058 [main] INFO  com.student.manager.StudentManagerApplication - The following 1 profile is active: "dev"
+2026-10-26 20:53:58.159 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-10-26 20:53:58.168 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-10-26 20:53:58.170 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-10-26 20:53:58.170 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-10-26 20:53:58.238 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-10-26 20:53:58.239 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1151 ms
+2026-10-26 20:53:58.545 [main] DEBUG c.student.manager.security.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-10-26 20:53:59.201 [main] INFO  o.s.security.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@10f8e2d2, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@66048ac4, org.springframework.security.web.context.SecurityContextHolderFilter@6124dda2, org.springframework.security.web.header.HeaderWriterFilter@772cf46b, org.springframework.web.filter.CorsFilter@2037f12b, org.springframework.security.web.authentication.logout.LogoutFilter@42edde25, com.student.manager.security.JwtAuthenticationFilter@44bbb7c6, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3bc891f2, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@445b85d7, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4f525e13, org.springframework.security.web.session.SessionManagementFilter@30bd39d5, org.springframework.security.web.access.ExceptionTranslationFilter@1c31de5d, org.springframework.security.web.access.intercept.AuthorizationFilter@18463720]
+2026-10-26 20:53:59.813 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-10-26 20:53:59.861 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2026-10-26 20:53:59.873 [main] INFO  com.student.manager.StudentManagerApplication - Started StudentManagerApplication in 3.166 seconds (process running for 3.507)
+2026-10-26 20:54:05.771 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-10-26 20:54:05.771 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-10-26 20:54:05.772 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-10-26 20:54:05.805 [http-nio-8080-exec-1] ERROR com.student.manager.common.GlobalExceptionHandler - 系统异常, URL: /api/auth/login
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:267)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:127)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68)
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:507)
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1283)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1065)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at com.student.manager.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:83)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-10-26 20:54:11.741 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-10-26 20:54:11.930 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2874d475
+2026-10-26 20:54:11.932 [http-nio-8080-exec-2] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-10-26 20:54:11.940 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:11.968 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:11.997 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:12.004 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:54:12.006 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:54:12.010 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:54:12.011 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:54:12.011 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:54:12.027 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:54:12.214 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:12.215 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:12.217 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:12.340 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:12.340 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:12.342 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:12.343 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:54:12.343 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:54:12.345 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:54:12.346 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:54:12.346 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:54:12.354 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:54:12.366 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM student WHERE deleted=0
+2026-10-26 20:54:12.367 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:12.369 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.StudentMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:12.370 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_user WHERE deleted=0
+2026-10-26 20:54:12.371 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:12.372 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:12.372 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_role WHERE deleted=0
+2026-10-26 20:54:12.372 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:12.373 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:12.374 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_dict WHERE deleted=0
+2026-10-26 20:54:12.374 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:12.375 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:41.412 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:41.413 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:41.415 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:41.415 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:54:41.415 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:54:41.417 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:54:41.419 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:54:41.419 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:54:41.425 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:54:41.510 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:41.510 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:41.512 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:41.733 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:54:41.734 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:54:41.734 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:54:41.736 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:54:41.736 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:54:41.737 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:54:41.738 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:54:41.738 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:54:41.744 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:54:41.745 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM student WHERE deleted=0
+2026-10-26 20:54:41.746 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:41.747 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:41.747 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_user WHERE deleted=0
+2026-10-26 20:54:41.747 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:41.748 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:41.749 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_role WHERE deleted=0
+2026-10-26 20:54:41.749 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:41.750 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - <==      Total: 1
+2026-10-26 20:54:41.750 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_dict WHERE deleted=0
+2026-10-26 20:54:41.750 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==> Parameters: 
+2026-10-26 20:54:41.751 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - <==      Total: 1
+2026-10-26 20:55:51.479 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:55:51.480 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:55:51.481 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:55:51.481 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:55:51.481 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:55:51.483 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:55:51.484 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:55:51.484 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:55:51.491 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:55:51.547 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 20:55:51.547 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:55:51.549 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:55:51.552 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:55:51.552 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:55:51.554 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 20:55:52.178 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:55:52.178 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:55:52.179 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:55:52.180 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:55:52.180 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:55:52.182 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:55:52.183 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:55:52.183 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:55:52.194 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:55:52.196 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM student WHERE deleted=0
+2026-10-26 20:55:52.196 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==> Parameters: 
+2026-10-26 20:55:52.197 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.StudentMapper.selectCount - <==      Total: 1
+2026-10-26 20:55:52.199 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_user WHERE deleted=0
+2026-10-26 20:55:52.199 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==> Parameters: 
+2026-10-26 20:55:52.202 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - <==      Total: 1
+2026-10-26 20:55:52.203 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_role WHERE deleted=0
+2026-10-26 20:55:52.203 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==> Parameters: 
+2026-10-26 20:55:52.204 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - <==      Total: 1
+2026-10-26 20:55:52.205 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_dict WHERE deleted=0
+2026-10-26 20:55:52.205 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==> Parameters: 
+2026-10-26 20:55:52.206 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - <==      Total: 1
+2026-10-26 20:55:58.175 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:55:58.176 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:55:58.180 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:55:58.180 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:55:58.181 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:55:58.183 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:55:58.183 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:55:58.183 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:55:58.192 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:55:58.202 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 20:55:58.202 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:55:58.203 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:55:58.203 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:55:58.204 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:55:58.204 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 20:56:01.152 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:01.153 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:01.154 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:01.155 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:01.155 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:01.156 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:01.157 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:01.157 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:01.163 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:01.173 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_user WHERE deleted = 0
+2026-10-26 20:56:01.174 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:01.175 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:01.175 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:56:01.175 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:01.176 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 20:56:13.744 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:13.744 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:13.745 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:13.746 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:13.746 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:13.747 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:13.748 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:13.748 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:13.751 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:13.762 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE id=? AND deleted=0
+2026-10-26 20:56:13.762 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==> Parameters: 1(Long)
+2026-10-26 20:56:13.763 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectById - <==      Total: 1
+2026-10-26 20:56:13.771 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==>  Preparing: UPDATE sys_user SET username=?, password=?, nickname=?, email=?, status=?, create_time=?, update_time=? WHERE id=? AND deleted=0
+2026-10-26 20:56:13.772 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==> Parameters: admin(String), $2b$10$PneJ3mfHGZy3K3EjDs5lF.MojJjH4UBSC.kw0VAqnNmIC4dC2F/HK(String), 超级管理员(String), yusiying0418@163.com(String), 1(Integer), 2026-10-26T11:46:47(LocalDateTime), 2026-10-26T11:51:06(LocalDateTime), 1(Long)
+2026-10-26 20:56:13.781 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.updateById - <==    Updates: 1
+2026-10-26 20:56:13.784 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==>  Preparing: INSERT INTO sys_operation_log ( operator, module, type, method, url, ip, status, cost_time, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-10-26 20:56:13.785 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==> Parameters: admin(String), 用户管理(String), 修改(String), com.student.manager.controller.UserController.update(String), /api/users/1(String), 0:0:0:0:0:0:0:1(String), 1(Integer), 21(Long), 2026-10-26T20:56:13.781902(LocalDateTime)
+2026-10-26 20:56:13.791 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.OperationLogMapper.insert - <==    Updates: 1
+2026-10-26 20:56:13.804 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:13.804 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:13.805 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:13.806 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:13.806 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:13.807 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:13.807 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:13.808 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:13.811 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:13.815 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_user WHERE deleted = 0
+2026-10-26 20:56:13.815 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:13.816 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysUserMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:13.816 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:56:13.816 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:13.817 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 2
+2026-10-26 20:56:22.578 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:22.579 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:22.580 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:22.580 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:22.580 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:22.581 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:22.581 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:22.581 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:22.583 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:22.585 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE id=? AND deleted=0
+2026-10-26 20:56:22.586 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==> Parameters: 1(Long)
+2026-10-26 20:56:22.586 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectById - <==      Total: 1
+2026-10-26 20:56:22.670 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==>  Preparing: UPDATE sys_user SET username=?, password=?, nickname=?, email=?, status=?, create_time=?, update_time=? WHERE id=? AND deleted=0
+2026-10-26 20:56:22.670 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==> Parameters: admin(String), $2a$10$8MC8Hl5tDzl56MIAz56DIOvIJKURkz70bGSxhkFhgh1zVPekZLa6u(String), 超级管理员(String), yusiying0418@163.com(String), 1(Integer), 2026-10-26T11:46:47(LocalDateTime), 2026-10-26T11:51:06(LocalDateTime), 1(Long)
+2026-10-26 20:56:22.679 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.updateById - <==    Updates: 1
+2026-10-26 20:56:22.680 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==>  Preparing: INSERT INTO sys_operation_log ( operator, module, type, method, url, ip, status, cost_time, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-10-26 20:56:22.680 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==> Parameters: admin(String), 用户管理(String), 重置密码(String), com.student.manager.controller.UserController.resetPassword(String), /api/users/1/reset-password(String), 0:0:0:0:0:0:0:1(String), 1(Integer), 94(Long), 2026-10-26T20:56:22.679486300(LocalDateTime)
+2026-10-26 20:56:22.689 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - <==    Updates: 1
+2026-10-26 20:56:25.981 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:25.981 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:25.982 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:25.983 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:25.983 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:25.985 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:25.985 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:25.985 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:25.988 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:25.989 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE id=? AND deleted=0
+2026-10-26 20:56:25.989 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectById - ==> Parameters: 2(Long)
+2026-10-26 20:56:25.990 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectById - <==      Total: 1
+2026-10-26 20:56:26.072 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==>  Preparing: UPDATE sys_user SET username=?, password=?, nickname=?, email=?, status=?, create_time=?, update_time=? WHERE id=? AND deleted=0
+2026-10-26 20:56:26.073 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.updateById - ==> Parameters: admin1(String), $2a$10$KU3MjO2.vlhj/xsgLV8FOu66KZV0MezdlunSlsajP5FXcfGItrrOu(String), 超级管理员2(String), yusiying0418@gmail.com(String), 1(Integer), 2026-10-26T15:54:51(LocalDateTime), 2026-10-26T15:54:51(LocalDateTime), 2(Long)
+2026-10-26 20:56:26.079 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.updateById - <==    Updates: 1
+2026-10-26 20:56:26.079 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==>  Preparing: INSERT INTO sys_operation_log ( operator, module, type, method, url, ip, status, cost_time, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-10-26 20:56:26.080 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==> Parameters: admin(String), 用户管理(String), 重置密码(String), com.student.manager.controller.UserController.resetPassword(String), /api/users/2/reset-password(String), 0:0:0:0:0:0:0:1(String), 1(Integer), 90(Long), 2026-10-26T20:56:26.079910700(LocalDateTime)
+2026-10-26 20:56:26.085 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.OperationLogMapper.insert - <==    Updates: 1
+2026-10-26 20:56:28.159 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:28.159 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:28.161 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:28.162 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:28.163 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:28.164 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:28.164 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:28.164 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:28.167 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:28.174 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_role WHERE deleted = 0
+2026-10-26 20:56:28.175 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:28.175 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:28.176 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==>  Preparing: SELECT id,role_name,role_key,sort,status,remark,create_time,update_time,deleted FROM sys_role WHERE deleted=0 ORDER BY sort ASC LIMIT ?
+2026-10-26 20:56:28.176 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:28.177 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - <==      Total: 2
+2026-10-26 20:56:28.999 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:29.000 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:29.001 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:29.001 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:29.001 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:29.002 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:29.002 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:29.002 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:29.004 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:29.010 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==>  Preparing: SELECT id,parent_id,menu_name,menu_type,icon,path,perms,sort,visible,create_time,update_time,deleted FROM sys_menu WHERE deleted=0 ORDER BY sort ASC
+2026-10-26 20:56:29.010 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - ==> Parameters: 
+2026-10-26 20:56:29.012 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysMenuMapper.selectList - <==      Total: 28
+2026-10-26 20:56:30.056 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:30.057 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:30.057 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:30.057 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:30.058 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:30.058 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:30.058 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:30.059 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:30.060 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:30.062 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_role WHERE deleted = 0
+2026-10-26 20:56:30.062 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:30.062 [http-nio-8080-exec-5] DEBUG c.s.m.mapper.SysRoleMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:30.062 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==>  Preparing: SELECT id,role_name,role_key,sort,status,remark,create_time,update_time,deleted FROM sys_role WHERE deleted=0 ORDER BY sort ASC LIMIT ?
+2026-10-26 20:56:30.063 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:30.064 [http-nio-8080-exec-5] DEBUG c.student.manager.mapper.SysRoleMapper.selectList - <==      Total: 2
+2026-10-26 20:56:30.605 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:30.606 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:30.606 [http-nio-8080-exec-7] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:30.607 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:30.607 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:30.608 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:30.608 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:30.608 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:30.610 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:30.619 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 20:56:30.619 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:30.620 [http-nio-8080-exec-7] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:31.803 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:31.804 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:31.806 [http-nio-8080-exec-9] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:31.806 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:31.806 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:31.807 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:31.808 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:31.808 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:31.810 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:31.814 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.OperationLogMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_operation_log
+2026-10-26 20:56:31.814 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.OperationLogMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:31.816 [http-nio-8080-exec-9] DEBUG c.s.m.mapper.OperationLogMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:31.817 [http-nio-8080-exec-9] DEBUG c.s.manager.mapper.OperationLogMapper.selectList - ==>  Preparing: SELECT id,operator,module,type,method,url,ip,status,cost_time,error_msg,create_time FROM sys_operation_log ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:56:31.817 [http-nio-8080-exec-9] DEBUG c.s.manager.mapper.OperationLogMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:31.821 [http-nio-8080-exec-9] DEBUG c.s.manager.mapper.OperationLogMapper.selectList - <==      Total: 8
+2026-10-26 20:56:41.498 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:41.499 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:41.500 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:41.500 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:41.501 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:41.501 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:41.502 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:41.502 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:41.504 [http-nio-8080-exec-10] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:41.506 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM student WHERE deleted=0
+2026-10-26 20:56:41.506 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==> Parameters: 
+2026-10-26 20:56:41.507 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.StudentMapper.selectCount - <==      Total: 1
+2026-10-26 20:56:41.507 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_user WHERE deleted=0
+2026-10-26 20:56:41.507 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==> Parameters: 
+2026-10-26 20:56:41.508 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - <==      Total: 1
+2026-10-26 20:56:41.508 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_role WHERE deleted=0
+2026-10-26 20:56:41.508 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==> Parameters: 
+2026-10-26 20:56:41.509 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - <==      Total: 1
+2026-10-26 20:56:41.509 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_dict WHERE deleted=0
+2026-10-26 20:56:41.509 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==> Parameters: 
+2026-10-26 20:56:41.510 [http-nio-8080-exec-10] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - <==      Total: 1
+2026-10-26 20:56:43.125 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:43.126 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:43.127 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:43.128 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:43.128 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:43.129 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:43.129 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:43.129 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:43.131 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:43.134 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM student WHERE deleted = 0
+2026-10-26 20:56:43.135 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:43.136 [http-nio-8080-exec-1] DEBUG c.s.m.mapper.StudentMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:43.136 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==>  Preparing: SELECT id,student_no,name,gender,age,class_name,major,phone,email,address,avatar,status,create_time,update_time,deleted FROM student WHERE deleted=0 ORDER BY create_time DESC LIMIT ?
+2026-10-26 20:56:43.136 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.StudentMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:43.137 [http-nio-8080-exec-1] DEBUG c.student.manager.mapper.StudentMapper.selectList - <==      Total: 1
+2026-10-26 20:56:44.072 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:44.073 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:44.074 [http-nio-8080-exec-2] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:44.074 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:44.074 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:44.075 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:44.075 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:44.075 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:44.077 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:44.083 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 20:56:44.083 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:44.084 [http-nio-8080-exec-2] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:54.406 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:54.407 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:54.408 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:54.408 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:54.408 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:54.409 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:54.409 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:54.409 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:54.411 [http-nio-8080-exec-3] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:54.416 [http-nio-8080-exec-3] DEBUG com.student.manager.mapper.SysDictMapper.insert - ==>  Preparing: INSERT INTO sys_dict ( dict_name, dict_type, dict_value, create_time, update_time ) VALUES ( ?, ?, ?, ?, ? )
+2026-10-26 20:56:54.417 [http-nio-8080-exec-3] DEBUG com.student.manager.mapper.SysDictMapper.insert - ==> Parameters: 人数(String), 123(String), 1(String), 2026-10-26T20:56:54.416470700(LocalDateTime), 2026-10-26T20:56:54.416470700(LocalDateTime)
+2026-10-26 20:56:54.423 [http-nio-8080-exec-3] DEBUG com.student.manager.mapper.SysDictMapper.insert - <==    Updates: 1
+2026-10-26 20:56:54.424 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==>  Preparing: INSERT INTO sys_operation_log ( operator, module, type, method, url, ip, status, cost_time, create_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+2026-10-26 20:56:54.425 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - ==> Parameters: admin(String), 字典管理(String), 新增(String), com.student.manager.controller.DictController.create(String), /api/dicts(String), 0:0:0:0:0:0:0:1(String), 1(Integer), 9(Long), 2026-10-26T20:56:54.423532(LocalDateTime)
+2026-10-26 20:56:54.431 [http-nio-8080-exec-3] DEBUG c.student.manager.mapper.OperationLogMapper.insert - <==    Updates: 1
+2026-10-26 20:56:54.440 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 20:56:54.441 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 20:56:54.441 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 20:56:54.442 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 20:56:54.442 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 20:56:54.443 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 20:56:54.443 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 20:56:54.444 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 20:56:54.445 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 20:56:54.448 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 20:56:54.448 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 20:56:54.449 [http-nio-8080-exec-4] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 20:56:54.450 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysDictMapper.selectList - ==>  Preparing: SELECT id,dict_name,dict_type,dict_value,sort,status,remark,create_time,update_time,deleted FROM sys_dict WHERE deleted=0 ORDER BY sort ASC LIMIT ?
+2026-10-26 20:56:54.450 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysDictMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 20:56:54.451 [http-nio-8080-exec-4] DEBUG c.student.manager.mapper.SysDictMapper.selectList - <==      Total: 1
+2026-10-26 22:58:26.601 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 22:58:26.603 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 22:58:26.607 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 22:58:26.608 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 22:58:26.608 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 22:58:26.610 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 22:58:26.611 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 22:58:26.611 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 22:58:26.613 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 22:58:26.622 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==>  Preparing: SELECT COUNT(*) AS total FROM sys_dict WHERE deleted = 0
+2026-10-26 22:58:26.623 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - ==> Parameters: 
+2026-10-26 22:58:26.624 [http-nio-8080-exec-8] DEBUG c.s.m.mapper.SysDictMapper.selectList_mpCount - <==      Total: 1
+2026-10-26 22:58:26.625 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysDictMapper.selectList - ==>  Preparing: SELECT id,dict_name,dict_type,dict_value,sort,status,remark,create_time,update_time,deleted FROM sys_dict WHERE deleted=0 ORDER BY sort ASC LIMIT ?
+2026-10-26 22:58:26.625 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysDictMapper.selectList - ==> Parameters: 10(Long)
+2026-10-26 22:58:26.626 [http-nio-8080-exec-8] DEBUG c.student.manager.mapper.SysDictMapper.selectList - <==      Total: 1
+2026-10-26 22:58:26.641 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==>  Preparing: SELECT id,username,password,nickname,email,phone,avatar,status,create_time,update_time,deleted FROM sys_user WHERE deleted=0 AND (username = ?)
+2026-10-26 22:58:26.642 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - ==> Parameters: admin(String)
+2026-10-26 22:58:26.644 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectList - <==      Total: 1
+2026-10-26 22:58:26.644 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==>  Preparing: SELECT r.* FROM sys_role r INNER JOIN sys_user_role ur ON r.id = ur.role_id WHERE ur.user_id = ? AND r.deleted = 0
+2026-10-26 22:58:26.644 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - ==> Parameters: 1(Long)
+2026-10-26 22:58:26.645 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysRoleMapper.selectRolesByUserId - <==      Total: 1
+2026-10-26 22:58:26.646 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==>  Preparing: SELECT m.* FROM sys_menu m INNER JOIN sys_role_menu rm ON m.id = rm.menu_id WHERE rm.role_id = ? AND m.deleted = 0 ORDER BY m.sort
+2026-10-26 22:58:26.646 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - ==> Parameters: 1(Long)
+2026-10-26 22:58:26.647 [http-nio-8080-exec-6] DEBUG c.s.m.mapper.SysMenuMapper.selectMenusByRoleId - <==      Total: 28
+2026-10-26 22:58:26.649 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM student WHERE deleted=0
+2026-10-26 22:58:26.649 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - ==> Parameters: 
+2026-10-26 22:58:26.650 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.StudentMapper.selectCount - <==      Total: 1
+2026-10-26 22:58:26.650 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_user WHERE deleted=0
+2026-10-26 22:58:26.650 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - ==> Parameters: 
+2026-10-26 22:58:26.651 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysUserMapper.selectCount - <==      Total: 1
+2026-10-26 22:58:26.652 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_role WHERE deleted=0
+2026-10-26 22:58:26.653 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - ==> Parameters: 
+2026-10-26 22:58:26.653 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysRoleMapper.selectCount - <==      Total: 1
+2026-10-26 22:58:26.654 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==>  Preparing: SELECT COUNT( * ) AS total FROM sys_dict WHERE deleted=0
+2026-10-26 22:58:26.655 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - ==> Parameters: 
+2026-10-26 22:58:26.656 [http-nio-8080-exec-6] DEBUG c.student.manager.mapper.SysDictMapper.selectCount - <==      Total: 1
